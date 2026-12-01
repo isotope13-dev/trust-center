@@ -46,7 +46,7 @@ These are our technical and organisational measures, and Annex II of any data pr
 
 **4.1 Perimeter.** Cloudflare is the only way in and absorbs denial-of-service attacks. Our colos have no inbound ports.
 
-**4.2 Hardening.** Servers run a minimal, hardened operating system.
+**4.2 Hardening.** Servers run a minimal, hardened operating system. SSH accepts only public-key logins, for one named account per host, on a non-standard port, with forwarding disabled.
 
 **4.3 Isolation.** Artifact analysis runs in disposable VMs with no path to production or customer data.
 
@@ -68,7 +68,7 @@ These are our technical and organisational measures, and Annex II of any data pr
 
 ## 7. Vulnerability Management
 
-**7.1 Scanning and Patching.** Hosts patch automatically. We inventory every host's dependencies and binaries, and scan them continuously. Vulnerabilities, however found, are fixed within 72 hours if critical, a week if high, and 90 days if medium. Where no fix exists, we mitigate or take the affected component offline within the same window.
+**7.1 Scanning and Patching.** Hosts install operating system updates hourly, and restart affected services or reboot when an update requires it. We inventory every host's dependencies and binaries, and scan them continuously. Vulnerabilities, however found, are fixed within 72 hours if critical, a week if high, and 90 days if medium. Where no fix exists, we mitigate or take the affected component offline within the same window.
 
 **7.2 Penetration Testing.** Outside testers assess us at least yearly. We publish every report in full within 90 days of receiving it, minus anything that identifies a customer. See our [Penetration Tests](../pentests/README.md).
 
